@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IBH | ایرانیان بیلدینگ هاب — پروپوزال اجرایی و همکاری راهبردی</title>
+
+  <!-- Google Fonts: Vazirmatn (Smooth Connected Persian) + Montserrat (English Only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+            en: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#050A18',
+              900: '#0A1326',
+              850: '#0D172E',
+              800: '#101D38',
+              700: '#18294D',
+            },
+            silver: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+              300: '#CBD5E1',
+              400: '#94A3B8',
+              500: '#64748B',
+            },
+            gold: {
+              300: '#E5C78B',
+              400: '#D4AF37',
+              500: '#C5A059',
+              600: '#A6833E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #050A18;
+      --bg-elevated: #0A1326;
+      --bg-card: rgba(16, 29, 56, 0.72);
+      --silver-50: #F8FAFC;
+      --silver-200: #E2E8F0;
+      --silver-300: #CBD5E1;
+      --silver-400: #94A3B8;
+      --gold-fine: #D4AF37;
+      --gold-muted: #C5A059;
+      --gold-soft: #E5C78B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* CRITICAL TYPOGRAPHY FIX: 100% CONNECTED PERSIAN CURSIVE LETTERS */
+    html, body, button, input, select, textarea {
+      font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+      letter-spacing: 0 !important;
+      font-feature-settings: normal !important;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      background-color: var(--bg-base);
+      color: var(--silver-50);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, h5, h6, p, span, div, a, li, label, article, section, strong {
+      letter-spacing: 0 !important;
+    }
+
+    .en-text {
+      font-family: 'Montserrat', sans-serif !important;
+      direction: ltr;
+      unicode-bidi: embed;
+      letter-spacing: 0.14em !important;
+    }
+
+    .en-num {
+      font-family: 'Montserrat', sans-serif !important;
+      direction: ltr;
+      unicode-bidi: embed;
+      letter-spacing: 0.04em !important;
+    }
+
+    /* LOGO-INSPIRED DEEP MIDNIGHT NAVY & ARCHITECTURAL BLUEPRINT BACKGROUND */
+    .bg-navy-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 75% 50% at 50% -10%, rgba(24, 41, 77, 0.55) 0%, transparent 70%),
+        radial-gradient(circle at 12% 88%, rgba(16, 29, 56, 0.55) 0%, transparent 55%),
+        linear-gradient(180deg, #050A18 0%, #0A1326 55%, #050A18 100%);
+    }
+
+    #ibh-blueprint-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .ibh-watermark-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ibh-watermark-svg {
+      width: min(105vw, 880px);
+      height: auto;
+      opacity: 0.05;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #cursor-spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(540px circle at var(--mx, 50%) var(--my, 30%), rgba(36, 62, 114, 0.16), rgba(203, 213, 225, 0.03) 42%, transparent 72%);
+    }
+
+    /* ARISTOCRATIC NAVY GLASS, BRUSHED SILVER & MICRO-GOLD HAIRLINES */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(16, 29, 56, 0.72), rgba(10, 19, 38, 0.88));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(203, 213, 225, 0.13);
+      box-shadow:
+        0 18px 44px -16px rgba(2, 5, 14, 0.9),
+        inset 0 1px 0 rgba(248, 250, 252, 0.07);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(203, 213, 225, 0.26);
+      box-shadow:
+        0 22px 50px -16px rgba(2, 5, 14, 0.95),
+        inset 0 1px 0 rgba(212, 175, 55, 0.18);
+    }
+
+    .text-silver-metallic {
+      background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 55%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.55) 50%, transparent 100%);
+    }
+
+    .btn-executive {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #162647 0%, #0E1A33 55%, #0A1326 100%);
+      color: #F8FAFC;
+      font-weight: 700;
+      border: 1px solid rgba(212, 175, 55, 0.58);
+      box-shadow:
+        0 10px 26px -8px rgba(2, 5, 14, 0.85),
+        inset 0 1px 0 rgba(229, 199, 139, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-executive::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -135%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(248, 250, 252, 0.16), rgba(229, 199, 139, 0.22), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+
+    .btn-executive:hover::after {
+      left: 145%;
+    }
+
+    .btn-executive:hover {
+      transform: translateY(-1.5px);
+      border-color: rgba(229, 199, 139, 0.85);
+      box-shadow:
+        0 14px 32px -8px rgba(2, 5, 14, 0.92),
+        0 0 18px -6px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-silver-solid {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 55%, #CBD5E1 100%);
+      color: #050A18;
+      font-weight: 700;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 24px -8px rgba(2, 5, 14, 0.85);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-silver-solid:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 14px 28px -8px rgba(2, 5, 14, 0.92);
+    }
+
+    .monogram-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(16, 29, 56, 0.88), rgba(5, 10, 24, 0.96));
+      border: 1px solid rgba(203, 213, 225, 0.18);
+      box-shadow:
+        0 24px 54px -14px rgba(2, 5, 14, 0.95),
+        inset 0 1px 0 rgba(248, 250, 252, 0.1);
+    }
+
+    .monogram-frame::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -160%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(248, 250, 252, 0.11), rgba(229, 199, 139, 0.14), transparent);
+      transform: rotate(24deg);
+      animation: logoLightSweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes logoLightSweep {
+      0%, 58% { left: -160%; }
+      100% { left: 185%; }
+    }
+
+    /* Interactive Introduction Elements */
+    .dna-pillar {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dna-pillar.active {
+      background: linear-gradient(155deg, rgba(24, 41, 77, 0.92), rgba(10, 19, 38, 0.96));
+      border-color: rgba(212, 175, 55, 0.65);
+      box-shadow: 0 16px 38px -12px rgba(2, 5, 14, 0.95), inset 0 1px 0 rgba(229, 199, 139, 0.25);
+    }
+
+    .advantage-item .adv-body {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, margin-top 0.28s ease;
+    }
+    .advantage-item.open {
+      border-color: rgba(212, 175, 55, 0.55);
+      background: linear-gradient(155deg, rgba(20, 36, 68, 0.85), rgba(10, 19, 38, 0.94));
+    }
+    .advantage-item.open .adv-body {
+      max-height: 240px;
+      opacity: 1;
+      margin-top: 0.75rem;
+    }
+    .advantage-item.open .adv-chevron {
+      transform: rotate(180deg);
+      color: #E5C78B;
+    }
+
+    /* Smooth Tab Transition */
+    .app-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .app-view.active {
+      display: block;
+      animation: viewFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Silver & Micro-Gold Range Slider */
+    input[type="range"].navy-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(203, 213, 225, 0.16);
+      outline: none;
+    }
+
+    input[type="range"].navy-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F8FAFC, #CBD5E1);
+      border: 1.5px solid #D4AF37;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    input[type="range"].navy-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* 3D Metallic Carbon-Navy VIP Card */
+    .vip-stage {
+      perspective: 1200px;
+    }
+
+    .vip-card-surface {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+      background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 5px),
+        radial-gradient(circle at 86% 16%, rgba(203, 213, 225, 0.14) 0%, transparent 45%),
+        linear-gradient(135deg, #101D38 0%, #050A18 56%, #0D172E 100%);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      box-shadow:
+        0 28px 60px -16px rgba(2, 5, 14, 0.96),
+        inset 0 1px 0 rgba(248, 250, 252, 0.14);
+      overflow: hidden;
+    }
+
+    .vip-specular {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        118deg,
+        transparent 22%,
+        rgba(248, 250, 252, 0.13) 47%,
+        rgba(229, 199, 139, 0.14) 52%,
+        transparent 76%
+      );
+      opacity: 0.4;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Bottom Dock Active State */
+    .dock-btn {
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dock-btn.active {
+      background: linear-gradient(145deg, rgba(24, 41, 77, 0.9), rgba(10, 19, 38, 0.96));
+      border-color: rgba(212, 175, 55, 0.5);
+      color: #F8FAFC;
+      box-shadow: 0 6px 18px -6px rgba(2, 5, 14, 0.85), inset 0 1px 0 rgba(229, 199, 139, 0.2);
+    }
+
+    .dock-btn.active svg {
+      color: #E5C78B;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Clean Executive Print Styles for PDF Export */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #050A18 !important;
+      }
+      .no-print, header, nav, .bg-navy-ambient, #ibh-blueprint-canvas, .ibh-watermark-wrap, #cursor-spotlight {
+        display: none !important;
+      }
+      .app-view { display: none !important; }
+      #view-deal {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .glass-card {
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+        color: #050A18 !important;
+      }
+      .text-silver-metallic {
+        -webkit-text-fill-color: #050A18 !important;
+        color: #050A18 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-gold-400/20 selection:text-silver-50">
+
+  <!-- ===================================================================== -->
+  <!-- LOGO-INSPIRED DEEP MIDNIGHT NAVY ARCHITECTURAL BACKGROUND             -->
+  <!-- ===================================================================== -->
+  <div class="bg-navy-ambient"></div>
+  <canvas id="ibh-blueprint-canvas"></canvas>
+
+  <!-- Giant Low-Opacity Geometric IBH Monogram Watermark -->
+  <div class="ibh-watermark-wrap">
+    <svg id="bg-watermark-svg" class="ibh-watermark-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="wmSilverGrad" x1="0" y1="0" x2="360" y2="360" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#E2E8F0"/>
+          <stop offset="70%" stop-color="#94A3B8"/>
+          <stop offset="100%" stop-color="#D4AF37"/>
+        </linearGradient>
+      </defs>
+      <polygon points="180,16 324,99 324,261 180,344 36,261 36,99" stroke="url(#wmSilverGrad)" stroke-width="1"/>
+      <polygon points="180,36 306,109 306,251 180,324 54,251 54,109" stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="0.7" stroke-dasharray="6 6"/>
+      <rect x="88" y="104" width="26" height="152" stroke="#CBD5E1" stroke-width="0.9"/>
+      <rect x="134" y="74" width="92" height="92" stroke="url(#wmSilverGrad)" stroke-width="0.9"/>
+      <rect x="134" y="194" width="92" height="92" stroke="#CBD5E1" stroke-width="0.9"/>
+      <line x1="74" y1="180" x2="286" y2="180" stroke="#D4AF37" stroke-width="0.8"/>
+      <rect x="246" y="104" width="26" height="152" stroke="#CBD5E1" stroke-width="0.9"/>
+      <line x1="180" y1="0" x2="180" y2="360" stroke="#94A3B8" stroke-opacity="0.3" stroke-width="0.6" stroke-dasharray="3 7"/>
+      <line x1="0" y1="180" x2="360" y2="180" stroke="#94A3B8" stroke-opacity="0.3" stroke-width="0.6" stroke-dasharray="3 7"/>
+    </svg>
+  </div>
+
+  <!-- Subtle Midnight-Blue Cursor Spotlight -->
+  <div id="cursor-spotlight"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP COMPACT EXECUTIVE HEADER                                          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-silver-300/10 bg-navy-950/85 backdrop-blur-2xl no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <button onclick="switchTab('overview')" class="flex items-center gap-3 text-right group focus:outline-none">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-navy-900 border border-silver-300/15 group-hover:border-gold-400/55 flex items-center justify-center shadow-lg transition-colors">
+          <svg class="w-7 h-7" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="لوگوی معماری IBH">
+            <defs>
+              <linearGradient id="hdrSilver" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="55%" stop-color="#CBD5E1"/>
+                <stop offset="100%" stop-color="#94A3B8"/>
+              </linearGradient>
+            </defs>
+            <polygon points="60,8 106,34 106,86 60,112 14,86 14,34" fill="#050A18" stroke="url(#hdrSilver)" stroke-width="1.6"/>
+            <line x1="60" y1="4" x2="60" y2="13" stroke="#D4AF37" stroke-width="1.2"/>
+            <line x1="60" y1="107" x2="60" y2="116" stroke="#D4AF37" stroke-width="1.2"/>
+            <polygon points="31,38 41,32 41,88 31,82" fill="url(#hdrSilver)"/>
+            <polygon points="48,26 60,19 72,26 72,54 48,54" fill="url(#hdrSilver)"/>
+            <polygon points="48,66 72,66 72,94 60,101 48,94" fill="url(#hdrSilver)" fill-opacity="0.78"/>
+            <line x1="28" y1="60" x2="92" y2="60" stroke="#D4AF37" stroke-width="1.4"/>
+            <polygon points="79,32 89,38 89,82 79,88" fill="url(#hdrSilver)"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm sm:text-base font-bold text-silver-50 leading-tight">
+            ایرانیان بیلدینگ هاب <span class="text-gold-400/80 font-light mx-1">|</span> <span class="en-text text-xs sm:text-sm font-bold text-silver-200">IBH</span>
+          </span>
+          <span class="en-text text-[9px] sm:text-[10px] text-silver-400 font-medium">IRANIAN BUILDING HUB</span>
+        </div>
+      </button>
+
+      <!-- Quick Action Button -->
+      <button onclick="switchTab('deal')" class="btn-executive px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+        <span>تنظیم پیش‌توافق</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN MINI-APP CONTENT                                                 -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-32">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: معرفی جامع و پرجزئیات (UPGRADED EXECUTIVE LANDING PAGE)      -->
+    <!-- =================================================================== -->
+    <section id="view-overview" class="app-view active space-y-12 sm:space-y-16">
+
+      <!-- 1. EXECUTIVE HERO MANIFESTO -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+        <div class="gold-hairline absolute top-0 inset-x-0"></div>
+        <div class="absolute top-4 right-4 w-3 h-3 border-t border-r border-gold-400/60"></div>
+        <div class="absolute bottom-4 left-4 w-3 h-3 border-b border-l border-gold-400/60"></div>
+
+        <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-12">
+          <!-- Hero Copy -->
+          <div class="flex-1 text-center lg:text-right space-y-5">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-900/95 border border-silver-300/15 text-silver-200 text-xs sm:text-sm font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+              <span>اکوسیستم تخصصی صنعت ساختمان و باشگاه سازندگان برتر</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[48px] font-black leading-[1.3]">
+              <span class="text-silver-metallic">فراتر از ارتباط؛</span><br/>
+              <span class="text-silver-50">در مسیر خلق ارزش ماندگار</span>
+            </h1>
+
+            <p class="en-text text-[11px] sm:text-xs text-gold-300/90 uppercase font-semibold">
+              BUILDING CONNECTIONS • CREATING VALUE • EXECUTION BEYOND BUILDINGS
+            </p>
+
+            <p class="text-silver-200/90 text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
+              صنعت ساختمان با صدها حوزه تولیدی، خدماتی و تخصصی در ارتباط است؛ صنعتی که در آن کیفیت تصمیم‌گیری، انتخاب همکاران حرفه‌ای و مدیریت زمان و منابع به اندازه طراحی و اجرا اهمیت دارد. <strong class="font-semibold text-silver-50">IBH | ایرانیان بیلدینگ هاب</strong> با بیش از ۱۲ سال تحقیق و شناخت زنجیره اصلی، سازندگان را به منابع اصلی تأمین و تیم‌های مهندسی متصل می‌کند.
+            </p>
+
+            <!-- Hero CTAs linked to Mini-App Tabs -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <button onclick="switchTab('services')" class="btn-executive px-6 py-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                <span>بررسی اکوسیستم ۶ دپارتمان</span>
+                <svg class="w-4 h-4 rotate-180 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+              </button>
+              <button onclick="switchTab('portfolio')" class="px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-silver-200 bg-navy-900/90 border border-silver-300/15 hover:border-gold-400/50 transition-all">
+                مشاهده کارنامه +۳۰۰ پروژه
+              </button>
+            </div>
+          </div>
+
+          <!-- Bespoke Architectural IBH Monogram Pedestal -->
+          <div class="shrink-0">
+            <div class="monogram-frame w-60 h-60 sm:w-72 sm:h-72 flex flex-col items-center justify-center p-6">
+              <div class="absolute top-3 right-3 w-2.5 h-2.5 border-t border-r border-gold-400/55"></div>
+              <div class="absolute top-3 left-3 w-2.5 h-2.5 border-t border-l border-gold-400/55"></div>
+              <div class="absolute bottom-3 right-3 w-2.5 h-2.5 border-b border-r border-gold-400/55"></div>
+              <div class="absolute bottom-3 left-3 w-2.5 h-2.5 border-b border-l border-gold-400/55"></div>
+
+              <svg class="w-40 h-40 sm:w-44 sm:h-44 drop-shadow-[0_14px_28px_rgba(2,5,14,0.92)]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="لوگوی اختصاصی IBH">
+                <defs>
+                  <linearGradient id="heroSilverMain" x1="25" y1="20" x2="175" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="50%" stop-color="#CBD5E1"/>
+                    <stop offset="100%" stop-color="#94A3B8"/>
+                  </linearGradient>
+                  <linearGradient id="heroSilverSub" x1="100" y1="30" x2="100" y2="175" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#CBD5E1"/>
+                    <stop offset="100%" stop-color="#64748B"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="100,12 174,55 174,145 100,188 26,145 26,55" fill="#050A18" stroke="url(#heroSilverMain)" stroke-width="1.8"/>
+                <polygon points="100,24 163,61 163,139 100,176 37,139 37,61" stroke="#CBD5E1" stroke-opacity="0.22" stroke-width="0.8" stroke-dasharray="5 4"/>
+                <line x1="100" y1="5" x2="100" y2="18" stroke="#D4AF37" stroke-width="1.2"/>
+                <line x1="100" y1="182" x2="100" y2="195" stroke="#D4AF37" stroke-width="1.2"/>
+                <polygon points="52,58 68,48 68,152 52,142" fill="url(#heroSilverMain)"/>
+                <polygon points="78,40 100,27 122,40 122,92 78,92" fill="url(#heroSilverMain)"/>
+                <polygon points="78,108 122,108 122,160 100,173 78,160" fill="url(#heroSilverSub)"/>
+                <polygon points="100,52 110,62 100,72 90,62" fill="#050A18" stroke="#D4AF37" stroke-width="1"/>
+                <circle cx="100" cy="62" r="1.8" fill="#E5C78B"/>
+                <line x1="46" y1="100" x2="154" y2="100" stroke="#D4AF37" stroke-width="1.4"/>
+                <polygon points="132,48 148,58 148,142 132,152" fill="url(#heroSilverMain)"/>
+              </svg>
+
+              <div class="mt-2 text-center">
+                <div class="en-text text-xl sm:text-2xl font-bold text-silver-metallic">IBH</div>
+                <div class="en-text text-[9px] text-silver-400 uppercase mt-0.5">IRANIAN BUILDING HUB</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Animated KPI Stat Cards Inside Hero -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mt-8 pt-8 border-t border-silver-300/10">
+          <div class="bg-navy-950/75 border border-silver-300/10 rounded-2xl p-4 sm:p-5 text-center">
+            <div class="en-num text-2xl sm:text-3xl font-bold text-silver-metallic"><span class="counter" data-target="300" data-prefix="+">+0</span></div>
+            <div class="text-xs sm:text-sm font-bold text-silver-50 mt-1">پروژه اجرایی</div>
+            <div class="text-[11px] text-silver-400 mt-0.5 font-light">از چند هزار تا ۱۴۰,۰۰۰ مترمربع</div>
+          </div>
+
+          <div class="bg-navy-950/75 border border-silver-300/10 rounded-2xl p-4 sm:p-5 text-center">
+            <div class="en-num text-2xl sm:text-3xl font-bold text-silver-metallic"><span class="counter" data-target="200000">0</span></div>
+            <div class="text-xs sm:text-sm font-bold text-silver-50 mt-1">مترمربع ابرپروژه</div>
+            <div class="text-[11px] text-silver-400 mt-0.5 font-light">مشاوره جامع بیمارستان آتیه ۲</div>
+          </div>
+
+          <div class="bg-navy-950/75 border border-silver-300/10 rounded-2xl p-4 sm:p-5 text-center">
+            <div class="en-num text-2xl sm:text-3xl font-bold text-silver-metallic"><span class="counter" data-target="12" data-prefix="+">+0</span></div>
+            <div class="text-xs sm:text-sm font-bold text-silver-50 mt-1">سال شناخت بازار</div>
+            <div class="text-[11px] text-silver-400 mt-0.5 font-light">پایش و ارزیابی زنجیره اصلی</div>
+          </div>
+
+          <div class="bg-navy-950/75 border border-silver-300/10 rounded-2xl p-4 sm:p-5 text-center">
+            <div class="text-2xl sm:text-3xl font-bold text-gold-300">✓</div>
+            <div class="text-xs sm:text-sm font-bold text-silver-50 mt-1">شرایط تجاری شفاف</div>
+            <div class="text-[11px] text-silver-400 mt-0.5 font-light">اطلاع‌رسانی کامل پیش از قرارداد</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. PHILOSOPHY & INTERACTIVE 4 BRAND DNA PILLARS -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="en-text text-[10px] text-gold-400 font-semibold uppercase">WHAT IS IBH • BRAND DNA</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-silver-50 mt-1">
+              چرا <span class="text-silver-metallic">IBH</span> مشاور و همراه راهبردی سازنده است؟
+            </h2>
+          </div>
+          <span class="text-xs text-silver-400">روی هر رکن کلیک کنید تا نقش آن در پروژه نمایش داده شود</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Philosophy Narrative (5 cols) -->
+          <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5 relative overflow-hidden">
+            <div class="gold-hairline absolute top-0 inset-x-0"></div>
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 text-xs font-bold text-gold-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                <span>رویکرد مسئله‌محور به جای فروش صرف</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-silver-50 leading-snug">
+                حذف آزمون و خطای پرهزینه در انتخاب پیمانکاران و تأمین‌کنندگان
+              </h3>
+              <p class="text-sm text-silver-200/85 leading-relaxed font-light">
+                یک انتخاب نامناسب در پروژه می‌تواند به دوباره‌کاری، تأخیر در زمان‌بندی، هزینه‌های پیش‌بینی‌نشده یا افت کیفیت نهایی منجر شود. IBH ابتدا مسئله را می‌شنود، شرایط پروژه را می‌شناسد و سپس برای رسیدن به تصمیمی آگاهانه، ظرفیت‌های تخصصی و پیشنهادهای قابل بررسی را کنار هم قرار می‌دهد.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-silver-300/10 flex items-center justify-between text-xs text-silver-400">
+              <span>تضمین ارزش اقتصادی واقعی</span>
+              <span class="en-text text-[10px] text-gold-300 font-semibold">TRUST • EXPERTISE</span>
+            </div>
+          </div>
+
+          <!-- Interactive 4 DNA Pillars (7 cols) -->
+          <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="dna-buttons"></div>
+            <div id="dna-detail-panel" class="bg-navy-950/85 border border-silver-300/15 rounded-2xl p-5 sm:p-6 space-y-3 transition-all"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. INTERACTIVE COMPARISON: TRADITIONAL SOURCING VS IBH ECOSYSTEM -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6 relative overflow-hidden">
+        <div class="gold-hairline absolute top-0 inset-x-0"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="en-text text-[10px] text-gold-400 font-semibold uppercase">VALUE TRANSFORMATION</span>
+            <h2 class="text-xl sm:text-3xl font-extrabold text-silver-50 mt-1">
+              تفاوت خرید سنتی و همکاری با <span class="text-silver-metallic">اکوسیستم IBH</span>
+            </h2>
+          </div>
+
+          <!-- Mode Switcher -->
+          <div class="inline-flex p-1 rounded-xl bg-navy-950/90 border border-silver-300/15 self-start">
+            <button type="button" onclick="setCompareMode('both')" id="cmp-btn-both" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-800 text-silver-50 border border-gold-400/50 transition-all">مقایسه دوگانه</button>
+            <button type="button" onclick="setCompareMode('ibh')" id="cmp-btn-ibh" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-silver-400 hover:text-silver-100 transition-all">فقط مزیت IBH</button>
+          </div>
+        </div>
+
+        <div id="compare-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Traditional Column -->
+          <div id="compare-traditional" class="rounded-2xl bg-navy-950/75 border border-silver-300/10 p-5 sm:p-6 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-silver-300/10 pb-3">
+              <span class="text-sm font-bold text-silver-400">روش سنتی و جست‌وجوی پراکنده</span>
+              <span class="en-text text-[9px] text-silver-500">TRADITIONAL</span>
+            </div>
+            <ul class="space-y-3 text-xs sm:text-sm text-silver-400 font-light">
+              <li class="flex items-start gap-2.5"><span class="text-silver-500 font-bold">×</span><span>صرف زمان زیاد برای جست‌وجو و آزمون‌وخطا میان ده‌ها تأمین‌کننده</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver-500 font-bold">×</span><span>حضور واسطه‌های متعدد و افزایش هزینه تمام‌شده متریال و تجهیزات</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver-500 font-bold">×</span><span>عدم امکان مقایسه استاندارد و هم‌زمان کیفیت، شرایط پرداخت و زمان تحویل</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-silver-500 font-bold">×</span><span>ناهماهنگی میان تیم طراحی، تأمین متریال و پیمانکار اجرا در کارگاه</span></li>
+            </ul>
+          </div>
+
+          <!-- IBH Column -->
+          <div id="compare-ibh" class="rounded-2xl bg-gradient-to-br from-navy-800/85 to-navy-950/95 border border-gold-400/45 p-5 sm:p-6 space-y-3.5 shadow-xl">
+            <div class="flex items-center justify-between border-b border-gold-400/20 pb-3">
+              <span class="text-sm font-bold text-silver-50 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                <span>راهکار یکپارچه IBH | ایرانیان بیلدینگ هاب</span>
+              </span>
+              <span class="en-text text-[9px] text-gold-300 font-semibold">IBH ADVANTAGE</span>
+            </div>
+            <ul class="space-y-3 text-xs sm:text-sm text-silver-100 font-normal">
+              <li class="flex items-start gap-2.5"><span class="text-gold-300 font-bold">✓</span><span>دسترسی سریع به شبکه ارزیابی‌شده طی ۱۲ سال تحقیق و تجربه اجرایی</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold-300 font-bold">✓</span><span>اتصال به معادن سهامداری‌شده و کارخانه‌ها و مقایسه شفاف شرایط خرید</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold-300 font-bold">✓</span><span>ارائه جدول مقایسه شفاف فنی، مالی، زمان تحویل و خدمات پس از فروش</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-gold-300 font-bold">✓</span><span>همگام‌سازی کامل طراحی، تأمین سفارشی و اجرا از فونداسیون تا بهره‌برداری</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. THREE STRATEGIC ADVANTAGES (EXPANDABLE ACCORDION CARDS) -->
+      <div class="space-y-5">
+        <div>
+          <span class="en-text text-[10px] text-gold-400 font-semibold uppercase">DISTINCTIVE ADVANTAGES</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-silver-50 mt-1">
+            سه مزیت کلیدی و متمایز <span class="text-silver-metallic">IBH</span> در صنعت ساختمان
+          </h2>
+        </div>
+
+        <div class="space-y-3.5" id="advantages-accordion">
+          <div class="advantage-item glass-card rounded-2xl p-5 sm:p-6 cursor-pointer open" onclick="toggleAdvantage(this)">
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <span class="en-num w-9 h-9 rounded-xl bg-navy-950 border border-gold-400/45 text-gold-300 text-xs font-bold flex items-center justify-center shrink-0">01</span>
+                <h3 class="text-base sm:text-lg font-bold text-silver-50">مشارکت و سهامداری مستقیم در معادن سنگ و خطوط تولید</h3>
+              </div>
+              <svg class="adv-chevron w-5 h-5 text-silver-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+              </svg>
+            </div>
+            <div class="adv-body text-sm text-silver-300 font-light leading-relaxed pr-12">
+              در حوزه سنگ‌های ساختمانی، IBH فراتر از یک بازرگانی عمل می‌کند؛ مشارکت و سهامداری مستقیم در معادن سنگ و ارتباط بی‌واسطه با واحدهای معتبر فرآوری و کارخانه‌های روشنایی و سیم و کابل، امکان دسترسی به منابع اصلی، سفارش‌سازی اختصاصی و قیمت رقابتی واقعی را برای پروژه‌های شاخص فراهم می‌سازد.
+            </div>
+          </div>
+
+          <div class="advantage-item glass-card rounded-2xl p-5 sm:p-6 cursor-pointer" onclick="toggleAdvantage(this)">
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <span class="en-num w-9 h-9 rounded-xl bg-navy-950 border border-silver-300/20 text-silver-200 text-xs font-bold flex items-center justify-center shrink-0">02</span>
+                <h3 class="text-base sm:text-lg font-bold text-silver-50">کوتاه کردن مسیر تصمیم‌گیری با شفافیت در شرایط تجاری</h3>
+              </div>
+              <svg class="adv-chevron w-5 h-5 text-silver-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+              </svg>
+            </div>
+            <div class="adv-body text-sm text-silver-300 font-light leading-relaxed pr-12">
+              خرید از تولیدکننده همیشه به تنهایی تضمین‌کننده بهترین نتیجه نیست؛ ساختار فروش، ظرفیت تأمین، شرایط پرداخت و زمان تحویل تعیین‌کننده‌اند. شبکه IBH با معرفی منابع معتبر و ارائه جزئیات هر پیشنهاد پیش از قرارداد، امکان بررسی و مقایسه آگاهانه گزینه‌ها را فراهم می‌کند.
+            </div>
+          </div>
+
+          <div class="advantage-item glass-card rounded-2xl p-5 sm:p-6 cursor-pointer" onclick="toggleAdvantage(this)">
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <span class="en-num w-9 h-9 rounded-xl bg-navy-950 border border-silver-300/20 text-silver-200 text-xs font-bold flex items-center justify-center shrink-0">03</span>
+                <h3 class="text-base sm:text-lg font-bold text-silver-50">پشتوانه بیش از ۳۰۰ پروژه شاخص و باشگاه سازندگان برتر</h3>
+              </div>
+              <svg class="adv-chevron w-5 h-5 text-silver-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+              </svg>
+            </div>
+            <div class="adv-body text-sm text-silver-300 font-light leading-relaxed pr-12">
+              از ابر بیمارستان ۲۰۰,۰۰۰ متری آتیه ۲ و مرکز تجاری ۱۴۰,۰۰۰ متری اپال تا برج‌های لوکس الهیه، فرشته، نیاوران و هتل‌های کیش و شمال؛ تیم‌های تخصصی همکار IBH کارنامه‌ای اثبات‌شده دارند و از طریق <strong class="text-silver-100 font-semibold">IBH Club</strong> شبکه‌ای پایدار میان سازندگان معتبر کشور ایجاد کرده‌اند.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 360-DEGREE CAPABILITY UMBRELLA (8 SPECIALIZED DOMAINS) -->
+      <div class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="en-text text-[10px] text-gold-400 font-semibold uppercase">360° CAPABILITY UMBRELLA</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-silver-50 mt-1">
+              چتر جامع توانمندی‌های مهندسی و تأمین <span class="text-silver-metallic">IBH</span>
+            </h2>
+          </div>
+          <button onclick="switchTab('services')" class="text-xs font-bold text-gold-300 hover:text-gold-400 flex items-center gap-1.5 self-start sm:self-auto">
+            <span>مشاهده جزئیات کامل در تب اکوسیستم</span>
+            <span>←</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="umbrella-grid"></div>
+      </div>
+
+      <!-- 6. 4-STEP VALUE CREATION WORKFLOW -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6 relative overflow-hidden">
+        <div class="gold-hairline absolute top-0 inset-x-0"></div>
+        <div>
+          <span class="en-text text-[10px] text-gold-400 font-semibold uppercase">COOPERATION ROADMAP</span>
+          <h2 class="text-xl sm:text-3xl font-extrabold text-silver-50 mt-1">
+            مسیر ۴ مرحله‌ای خلق ارزش در پروژه‌های <span class="text-silver-metallic">IBH</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-navy-950/80 border border-silver-300/12 rounded-2xl p-5 space-y-2.5 relative">
+            <div class="flex items-center justify-between">
+              <span class="en-num text-xs font-bold text-gold-300">STEP 01</span>
+              <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+            </div>
+            <h3 class="text-base font-bold text-silver-50">نیازسنجی و شنیدن مسئله</h3>
+            <p class="text-xs text-silver-400 font-light leading-relaxed">بررسی نقشه‌های فنی، کاربری، بودجه و اولویت‌های زمانی پروژه با نگاه مشاوره‌ای.</p>
+          </div>
+
+          <div class="bg-navy-950/80 border border-silver-300/12 rounded-2xl p-5 space-y-2.5 relative">
+            <div class="flex items-center justify-between">
+              <span class="en-num text-xs font-bold text-gold-300">STEP 02</span>
+              <span class="w-2 h-2 rounded-full bg-silver-300"></span>
+            </div>
+            <h3 class="text-base font-bold text-silver-50">شناسایی و استعلام از منابع اصلی</h3>
+            <p class="text-xs text-silver-400 font-light leading-relaxed">ارتباط مستقیم با معادن، کارخانه‌های تولیدی و شرکت‌های مهندسی واجد صلاحیت.</p>
+          </div>
+
+          <div class="bg-navy-950/80 border border-silver-300/12 rounded-2xl p-5 space-y-2.5 relative">
+            <div class="flex items-center justify-between">
+              <span class="en-num text-xs font-bold text-gold-300">STEP 03</span>
+              <span class="w-2 h-2 rounded-full bg-silver-300"></span>
+            </div>
+            <h3 class="text-base font-bold text-silver-50">مقایسه شفاف فنی و تجاری</h3>
+            <p class="text-xs text-silver-400 font-light leading-relaxed">ارائه گزینه‌های منتخب با مقایسه شفاف کیفیت، قیمت، شرایط پرداخت و زمان تحویل.</p>
+          </div>
+
+          <div class="bg-navy-950/80 border border-silver-300/12 rounded-2xl p-5 space-y-2.5 relative">
+            <div class="flex items-center justify-between">
+              <span class="en-num text-xs font-bold text-gold-300">STEP 04</span>
+              <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+            </div>
+            <h3 class="text-base font-bold text-silver-50">اجرا، پشتیبانی و همراهی بلندمدت</h3>
+            <p class="text-xs text-silver-400 font-light leading-relaxed">نظارت بر هماهنگی اجرا، اخذ تأییدیه‌ها و خدمات نگهداری فنی در دوران بهره‌برداری.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. CLOSING MANIFESTO & ACTION CTA -->
+      <div class="glass-card rounded-3xl p-7 sm:p-10 text-center space-y-5 relative overflow-hidden">
+        <div class="gold-hairline absolute top-0 inset-x-0"></div>
+        <span class="en-text text-[10px] text-gold-300 font-semibold uppercase">LASTING PARTNERSHIP</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-silver-50 max-w-3xl mx-auto leading-snug">
+          هدف ما تنها تأمین نیاز امروز پروژه شما نیست؛ <span class="text-silver-metallic">ساختن یک همکاری قابل اعتماد و بلندمدت است</span>
+        </h2>
+        <p class="text-sm sm:text-base text-silver-400 max-w-2xl mx-auto font-light leading-relaxed">
+          آماده‌ایم تا با شناخت دقیق نیازهای پروژه شما، ظرفیت‌های تخصصی متناسب را معرفی کرده و زمینه شکل‌گیری یک همکاری حرفه‌ای و ماندگار را فراهم سازیم.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button onclick="switchTab('deal')" class="btn-executive px-7 py-3.5 rounded-2xl text-sm sm:text-base inline-flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+            <span>تنظیم برگه پیش‌توافق همکاری</span>
+          </button>
+          <button onclick="switchTab('club')" class="px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold text-silver-200 bg-navy-900/90 border border-silver-300/15 hover:border-gold-400/50 transition-all">
+            آشنایی با باشگاه سازندگان VIP
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: اکوسیستم (6 SPECIALIZED DEPARTMENTS)                         -->
+    <!-- =================================================================== -->
+    <section id="view-services" class="app-view space-y-8">
+      <div>
+        <span class="en-text text-[10px] text-gold-400 font-semibold uppercase">6 SPECIALIZED DEPARTMENTS</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-silver-50 mt-1">
+          اکوسیستم خدمات تخصصی <span class="text-silver-metallic">IBH</span>
+        </h2>
+        <p class="text-sm text-silver-400 mt-2 font-light">هر دپارتمان را انتخاب کنید تا جزئیات فنی، برندهای همکار و امکان افزودن مستقیم به پیش‌توافق نمایش داده شود.</p>
+      </div>
+
+      <!-- Interactive Department Pills -->
+      <div id="service-pills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2"></div>
+
+      <!-- Expanded Glass Detail Sheet -->
+      <div id="service-spotlight" class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden"></div>
+
+      <!-- All 6 Department Cards -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: کارنامه (PORTFOLIO WITH LIVE CATEGORY FILTER)                -->
+    <!-- =================================================================== -->
+    <section id="view-portfolio" class="app-view space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="en-text text-[10px] text-gold-400 font-semibold uppercase">ICONIC PORTFOLIO</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-silver-50 mt-1">
+            کارنامه پروژه‌های <span class="text-silver-metallic">شاخص</span>
+          </h2>
+          <p class="text-sm text-silver-400 mt-2 font-light">منتخبی از بیش از ۳۰۰ پروژه اجرایی تیم‌های تخصصی و شرکت‌های همکار شبکه IBH.</p>
+        </div>
+        <div id="portfolio-count" class="text-xs sm:text-sm font-semibold text-silver-100 bg-navy-900 border border-gold-400/35 px-4 py-2 rounded-xl self-start sm:self-auto">
+          ۱۵ پروژه شاخص
+        </div>
+      </div>
+
+      <!-- Live Filter Pills -->
+      <div id="portfolio-filters" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2"></div>
+
+      <!-- Portfolio Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <div id="portfolio-list-section" class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-silver-50">سایر پروژه‌ها</h3>
+            <p class="text-sm text-silver-400 mt-1">پروژه‌هایی که تصویر مستقیمی برای نمایش در گالری ندارند.</p>
+          </div>
+          <span id="portfolio-list-count" class="text-xs text-silver-300"></span>
+        </div>
+        <div id="portfolio-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: باشگاه VIP (IBH CLUB | باشگاه سازندگان برتر)                -->
+    <!-- =================================================================== -->
+    <section id="view-club" class="app-view space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-navy-900 border border-gold-400/35 text-silver-200 text-xs font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+          <span>عضویت بر پایه دعوت •</span>
+          <span class="en-text text-[10px] text-gold-300">IBH CLUB</span>
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-silver-50">
+          باشگاه سازندگان برتر <span class="text-silver-metallic">IBH</span>
+        </h2>
+        <p class="text-sm sm:text-base text-silver-400 font-light leading-relaxed">
+          فضایی حرفه‌ای برای گردهم‌آوردن سازندگان معتبر و فعالان اثرگذار صنعت ساختمان؛ جایی برای شناخت متقابل، تبادل تجربه و شکل‌گیری ارتباطاتی که فراتر از یک معامله باقی می‌مانند.
+        </p>
+      </div>
+
+      <!-- Interactive 3D-Tilt Metallic Carbon-Navy VIP Card -->
+      <div class="vip-stage max-w-md mx-auto py-2">
+        <div id="vip-card" class="vip-card-surface rounded-3xl p-6 sm:p-8 aspect-[1.586/1] flex flex-col justify-between select-none cursor-pointer">
+          <div id="vip-specular" class="vip-specular"></div>
+
+          <div class="absolute top-3 right-3 w-2.5 h-2.5 border-t border-r border-gold-400/60"></div>
+          <div class="absolute bottom-3 left-3 w-2.5 h-2.5 border-b border-l border-gold-400/60"></div>
+
+          <!-- Top Row -->
+          <div class="relative z-10 flex items-start justify-between">
+            <div class="flex items-center gap-3">
+              <svg class="w-11 h-11" viewBox="0 0 120 120" fill="none">
+                <polygon points="60,8 106,34 106,86 60,112 14,86 14,34" fill="#050A18" stroke="#CBD5E1" stroke-width="1.6"/>
+                <polygon points="31,38 41,32 41,88 31,82" fill="#F8FAFC"/>
+                <polygon points="48,26 60,19 72,26 72,54 48,54" fill="#E2E8F0"/>
+                <polygon points="48,66 72,66 72,94 60,101 48,94" fill="#94A3B8"/>
+                <line x1="28" y1="60" x2="92" y2="60" stroke="#D4AF37" stroke-width="1.4"/>
+                <polygon points="79,32 89,38 89,82 79,88" fill="#F8FAFC"/>
+              </svg>
+              <div>
+                <div class="en-text text-sm sm:text-base font-bold text-silver-metallic">IBH CLUB</div>
+                <div class="en-text text-[9px] text-gold-300">INVITATION ONLY</div>
+              </div>
+            </div>
+            <div class="w-11 h-8 rounded-lg bg-gradient-to-br from-silver-100 via-silver-300 to-silver-500 border border-gold-400/70 flex items-center justify-center">
+              <div class="w-7 h-5 border border-navy-950/35 rounded-sm"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Row -->
+          <div class="relative z-10 flex items-end justify-between">
+            <div>
+              <div class="en-text text-[9px] text-silver-400 uppercase">ELITE DEVELOPER PASS</div>
+              <div class="text-sm sm:text-base font-bold text-silver-50 mt-1">عضویت دعوت‌نامه‌ای سازندگان برتر</div>
+            </div>
+            <div class="text-left">
+              <div class="en-text text-[9px] text-gold-300">0% FEE</div>
+              <div class="en-num text-xs text-silver-400 mt-0.5">2026</div>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-[11px] text-silver-400 mt-3">نشانگر ماوس یا انگشت را روی کارت حرکت دهید تا بازتاب فلزی فعال شود</p>
+      </div>
+
+      <!-- 6 Club Benefits -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div class="glass-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+            <span class="en-num text-xs font-semibold text-gold-300">01</span>
+          </div>
+          <h3 class="text-base font-bold text-silver-50">شبکه‌سازی با سازندگان معتبر</h3>
+          <p class="text-sm text-silver-400 font-light leading-relaxed">ارتباط با شبکه‌ای از سازندگان معتبر، متخصصان و مجموعه‌های حرفه‌ای صنعت ساختمان.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+            <span class="en-num text-xs font-semibold text-gold-300">02</span>
+          </div>
+          <h3 class="text-base font-bold text-silver-50">دسترسی به ظرفیت مشاوره‌ای</h3>
+          <p class="text-sm text-silver-400 font-light leading-relaxed">بررسی راهکارهای فنی و اجرایی متناسب با چالش‌های واقعی هر پروژه ساختمانی.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+            <span class="en-num text-xs font-semibold text-gold-300">03</span>
+          </div>
+          <h3 class="text-base font-bold text-silver-50">مقایسه پیشنهادهای رقابتی</h3>
+          <p class="text-sm text-silver-400 font-light leading-relaxed">دریافت و مقایسه شفاف پیشنهادهای منابع تخصصی و تأمین‌کنندگان معتبر با اطلاع از جزئیات هزینه‌ها.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+            <span class="en-num text-xs font-semibold text-gold-300">04</span>
+          </div>
+          <h3 class="text-base font-bold text-silver-50">معرفی پروژه‌های شاخص</h3>
+          <p class="text-sm text-silver-400 font-light leading-relaxed">معرفی دستاوردها، پروژه‌های شاخص و توانمندی‌های حرفه‌ای اعضای باشگاه.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+            <span class="en-num text-xs font-semibold text-gold-300">05</span>
+          </div>
+          <h3 class="text-base font-bold text-silver-50">حضور در نشست‌های تخصصی</h3>
+          <p class="text-sm text-silver-400 font-light leading-relaxed">شرکت در نشست‌ها، دورهمی‌ها، رویدادهای تخصصی و فرصت‌های شبکه‌سازی هدفمند.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+            <span class="en-num text-xs font-semibold text-gold-300">06</span>
+          </div>
+          <h3 class="text-base font-bold text-silver-50">توسعه برند و سازمان فروش</h3>
+          <p class="text-sm text-silver-400 font-light leading-relaxed">بررسی راهکارهای توسعه برند، بازاریابی پروژه و طراحی سازمان فروش متناسب با نیاز هر مجموعه.</p>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button onclick="requestVipInvitation()" class="btn-executive px-8 py-4 rounded-2xl text-sm sm:text-base inline-flex items-center gap-2.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+          <span>درخواست دعوت‌نامه عضویت در باشگاه سازندگان</span>
+          <svg class="w-4 h-4 rotate-180 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: شروع همکاری (INTERACTIVE CONTRACT / PRE-AGREEMENT BUILDER)   -->
+    <!-- =================================================================== -->
+    <section id="view-deal" class="app-view space-y-8">
+      <div>
+        <span class="en-text text-[10px] text-gold-400 font-semibold uppercase">PRE-AGREEMENT BUILDER</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-silver-50 mt-1">
+          شروع همکاری و <span class="text-silver-metallic">تنظیم پیش‌توافق</span>
+        </h2>
+        <p class="text-sm text-silver-400 mt-2 font-light">اطلاعات پروژه را تکمیل کنید تا برگه رسمی خلاصه پیش‌توافق همکاری IBH به صورت آنی صادر شود.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Form Configurator (7 cols) -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6 no-print">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="space-y-2">
+              <label for="input-developer" class="block text-xs font-bold text-silver-200">نام کارفرما / سازنده</label>
+              <input id="input-developer" type="text" placeholder="مثلاً: مهندس رضایی"
+                class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-silver-300/15 text-sm text-silver-50 placeholder-silver-500 focus:outline-none focus:border-gold-400/70 transition-colors" />
+            </div>
+            <div class="space-y-2">
+              <label for="input-project" class="block text-xs font-bold text-silver-200">نام پروژه</label>
+              <input id="input-project" type="text" placeholder="مثلاً: برج مسکونی فرشته"
+                class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-silver-300/15 text-sm text-silver-50 placeholder-silver-500 focus:outline-none focus:border-gold-400/70 transition-colors" />
+            </div>
+            <div class="space-y-2">
+              <label for="input-location" class="block text-xs font-bold text-silver-200">موقعیت پروژه</label>
+              <input id="input-location" type="text" placeholder="مثلاً: تهران، الهیه"
+                class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-silver-300/15 text-sm text-silver-50 placeholder-silver-500 focus:outline-none focus:border-gold-400/70 transition-colors" />
+            </div>
+          </div>
+
+          <!-- Project Type Pills -->
+          <div class="space-y-2.5">
+            <label class="block text-xs font-bold text-silver-200">نوع کاربری پروژه</label>
+            <div id="project-type-pills" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Area Slider -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label for="area-slider" class="text-xs font-bold text-silver-200">متراژ تقریبی پروژه</label>
+              <span id="area-display" class="text-base font-extrabold text-silver-50">۱۵,۰۰۰ مترمربع</span>
+            </div>
+            <input id="area-slider" type="range" min="2000" max="200000" step="1000" value="15000" class="navy-slider" />
+            <div class="flex justify-between text-[11px] text-silver-400">
+              <span>۲,۰۰۰ مترمربع</span>
+              <span>۱۰۰,۰۰۰ مترمربع</span>
+              <span>۲۰۰,۰۰۰+ مترمربع</span>
+            </div>
+          </div>
+
+          <!-- Multi-Select Departments -->
+          <div class="space-y-2.5">
+            <label class="block text-xs font-bold text-silver-200">دپارتمان‌های مورد نیاز IBH</label>
+            <div id="deal-service-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- VIP Club Toggle -->
+          <div class="pt-2 border-t border-silver-300/10">
+            <button type="button" onclick="toggleVipClub()" id="vip-toggle-btn" class="w-full flex items-center justify-between p-4 rounded-2xl bg-navy-950/85 border border-silver-300/15 hover:border-gold-400/45 transition-all">
+              <div class="text-right">
+                <div class="text-xs sm:text-sm font-bold text-silver-50">درخواست عضویت در باشگاه سازندگان IBH Club</div>
+                <div class="text-[11px] text-silver-400 mt-0.5 font-light">ارزیابی جهت دریافت دعوت‌نامه اختصاصی باشگاه سازندگان برتر</div>
+              </div>
+              <div id="vip-toggle-pill" class="w-11 h-6 rounded-full bg-navy-800 border border-silver-300/20 p-0.5 transition-colors flex items-center">
+                <div id="vip-toggle-dot" class="w-[18px] h-[18px] rounded-full bg-silver-400 transition-transform"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Preview Card: Formal Pre-Agreement Summary (5 cols) -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 border-gold-400/30 space-y-5 relative overflow-hidden">
+          <div class="gold-hairline absolute top-0 inset-x-0"></div>
+
+          <div class="flex items-start justify-between border-b border-silver-300/10 pb-4 gap-2">
+            <div>
+              <div class="en-text text-[9px] text-gold-300 font-semibold uppercase">EXECUTIVE PRE-AGREEMENT</div>
+              <h3 class="text-base sm:text-lg font-extrabold text-silver-50 mt-1">برگه خلاصه پیش‌توافق همکاری IBH</h3>
+            </div>
+            <div class="text-left shrink-0">
+              <div id="doc-ref" class="en-num text-[11px] text-silver-200 font-semibold">IBH-2026-4821</div>
+              <div id="doc-date" class="text-[11px] text-silver-400 mt-0.5"></div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between items-center py-1.5 border-b border-silver-300/5">
+              <span class="text-silver-400">کارفرما / سازنده:</span>
+              <span id="sum-developer" class="font-bold text-silver-50">سازنده محترم</span>
+            </div>
+            <div class="flex justify-between items-center py-1.5 border-b border-silver-300/5">
+              <span class="text-silver-400">پروژه و موقعیت:</span>
+              <span id="sum-project" class="font-bold text-silver-50">پروژه جدید</span>
+            </div>
+            <div class="flex justify-between items-center py-1.5 border-b border-silver-300/5">
+              <span class="text-silver-400">کاربری و زیربنا:</span>
+              <span id="sum-meta" class="font-bold text-silver-200">مسکونی لوکس • ۱۵,۰۰۰ مترمربع</span>
+            </div>
+            <div class="flex justify-between items-center py-1.5 border-b border-silver-300/5">
+              <span class="text-silver-400">باشگاه IBH Club:</span>
+              <span id="sum-vip" class="font-semibold text-silver-400">خیر</span>
+            </div>
+            <div class="pt-1">
+              <span class="text-silver-400 block mb-2 text-xs">دپارتمان‌های انتخاب‌شده:</span>
+              <div id="sum-services" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <div class="bg-navy-950/85 rounded-2xl p-4 border border-silver-300/10 space-y-1.5 text-xs text-silver-200/90 leading-relaxed">
+            <div class="font-bold text-gold-300 flex items-center gap-1.5 mb-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+              <span>تعهد اجرایی IBH:</span>
+            </div>
+            <p>• بررسی فنی نقشه‌ها و نیازسنجی دقیق پروژه</p>
+            <p>• استعلام از معادن، کارخانه‌ها و وندورها و مقایسه شفاف پیشنهادها</p>
+            <p>• ارائه جدول مقایسه شفاف کیفیت، زمان تحویل و شرایط تجاری</p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-3 no-print">
+            <button onclick="copyExecutiveBrief()" class="btn-silver-solid w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/>
+              </svg>
+              <span>کپی متن برای ارسال در واتساپ</span>
+            </button>
+
+            <button onclick="window.print()" class="btn-executive w-full py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 shrink-0 text-gold-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/>
+              </svg>
+              <span>چاپ / ذخیره PDF پیش‌توافق</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING GLASS BOTTOM NAVIGATION DOCK (5 TABS)                        -->
+  <!-- ===================================================================== -->
+  <nav class="fixed bottom-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none no-print">
+    <div class="max-w-xl mx-auto pointer-events-auto bg-navy-900/92 backdrop-blur-2xl border border-silver-300/15 rounded-2xl p-1.5 shadow-[0_20px_50px_rgba(2,5,14,0.92)] grid grid-cols-5 gap-1">
+      <button onclick="switchTab('overview')" data-tab="overview" class="dock-btn active flex flex-col items-center justify-center py-2 px-1 rounded-xl border border-transparent text-silver-400 hover:text-silver-50">
+        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+        </svg>
+        <span class="text-[10px] sm:text-xs font-semibold">معرفی</span>
+      </button>
+
+      <button onclick="switchTab('services')" data-tab="services" class="dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl border border-transparent text-silver-400 hover:text-silver-50">
+        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/>
+        </svg>
+        <span class="text-[10px] sm:text-xs font-semibold">اکوسیستم</span>
+      </button>
+
+      <button onclick="switchTab('portfolio')" data-tab="portfolio" class="dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl border border-transparent text-silver-400 hover:text-silver-50">
+        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/>
+        </svg>
+        <span class="text-[10px] sm:text-xs font-semibold">کارنامه</span>
+      </button>
+
+      <button onclick="switchTab('club')" data-tab="club" class="dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl border border-transparent text-silver-400 hover:text-silver-50">
+        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>
+        </svg>
+        <span class="text-[10px] sm:text-xs font-semibold">باشگاه VIP</span>
+      </button>
+
+      <button onclick="switchTab('deal')" data-tab="deal" class="dock-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl border border-transparent text-silver-400 hover:text-silver-50">
+        <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/>
+        </svg>
+        <span class="text-[10px] sm:text-xs font-semibold">شروع همکاری</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-navy-900/95 border border-gold-400/55 text-silver-50 text-xs sm:text-sm font-semibold shadow-2xl backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+    <span id="toast-msg">عملیات با موفقیت انجام شد</span>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <dialog id="image-lightbox" class="w-[96vw] max-w-6xl max-h-[96vh] rounded-2xl border border-gold-400/40 bg-navy-950 p-3 sm:p-5 text-silver-50 shadow-2xl backdrop:bg-navy-950/90">
+    <div class="flex items-center justify-between gap-3 mb-3">
+      <p id="image-lightbox-caption" class="text-xs sm:text-sm font-semibold text-silver-200"></p>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="changeLightboxZoom(-1)" aria-label="کوچک‌نمایی تصویر" class="w-9 h-9 rounded-lg border border-silver-300/20 bg-navy-900 hover:border-gold-400/60 text-lg">−</button>
+        <button type="button" onclick="changeLightboxZoom(1)" aria-label="بزرگ‌نمایی تصویر" class="w-9 h-9 rounded-lg border border-silver-300/20 bg-navy-900 hover:border-gold-400/60 text-lg">+</button>
+        <button type="button" onclick="resetLightboxZoom()" class="px-3 h-9 rounded-lg border border-silver-300/20 bg-navy-900 hover:border-gold-400/60 text-xs">اندازه مناسب</button>
+        <button type="button" onclick="closeImageLightbox()" aria-label="بستن تصویر بزرگ‌شده" class="w-9 h-9 rounded-lg border border-silver-300/20 bg-navy-900 hover:border-gold-400/60 text-lg">×</button>
+      </div>
+    </div>
+    <div id="image-lightbox-stage" class="max-h-[82vh] overflow-auto rounded-xl bg-black/40 text-center">
+      <img id="image-lightbox-img" alt="" class="block mx-auto">
+    </div>
+  </dialog>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE MINI-APP SCRIPT                                           -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. INTRODUCTION DATA (4 DNA PILLARS & 8 CAPABILITY UMBRELLA DOMAINS)
+    // -----------------------------------------------------------------------
+    const DNA_PILLARS = [
+      {
+        id: 'people',
+        en: 'PEOPLE',
+        fa: 'سرمایه انسانی و شبکه متخصصان',
+        tagline: 'پیوند میان سازندگان معتبر، مهندسان مجرب و تیم‌های اجرایی کارآزموده',
+        desc: 'اعتبار IBH بر پایه شناخت دقیق انسان‌ها، مهندسان و مدیران اجرایی شکل گرفته است. ما شبکه‌ای از معتبرترین متخصصان صنعت ساختمان را گرد هم آورده‌ایم تا هر پروژه به دست تیمی سپرده شود که تجربه و صلاحیت آن پیش‌تر در پروژه‌های شاخص اثبات شده است.',
+        bullets: ['تیم‌های اجرایی با سابقه بیش از ۳۰۰ پروژه', 'شبکه‌سازی هدفمند در باشگاه سازندگان برتر (IBH Club)', 'همراهی مشاوره‌ای از مرحله ایده تا بهره‌برداری']
+      },
+      {
+        id: 'technology',
+        en: 'TECHNOLOGY',
+        fa: 'فناوری، هوشمندسازی و زیرساخت مدرن',
+        tagline: 'بهره‌گیری از استانداردهای روز جهانی در اتوماسیون و مهندسی ساختمان',
+        desc: 'از سیستم‌های کنترل یکپارچه ساختمان (BMS) با تجهیزات ABB و روشنایی‌های سفارشی با قطعات OSRAM و PHILIPS تا سامانه‌های پیشرفته اعلام و اطفای حریق و کنترل دود؛ فناوری در IBH ابزاری برای افزایش امنیت، آسایش و ارزش افزوده ملک است.',
+        bullets: ['کنترل از راه دور روشنایی، تهویه و مشاعات با اپلیکیشن', 'طراحی و تولید سفارشی تجهیزات نور و روشنایی معماری', 'سامانه‌های هوشمند نظارت تصویری و کنترل تردد']
+      },
+      {
+        id: 'quality',
+        en: 'QUALITY',
+        fa: 'کیفیت، اصالت کالا و استاندارد مهندسی',
+        tagline: 'حذف واسطه‌های غیرضروری و تضمین اصالت مستقیم از معدن و کارخانه',
+        desc: 'کیفیت در IBH از انتخاب منبع آغاز می‌شود. مشارکت و سهامداری مستقیم در معادن سنگ، تأمین کارخانه‌ای سیم و کابل استاندارد، و ارائه ۶ سال گارانتی و ۱۲ سال پشتیبانی در روشنایی، ریسک افت کیفیت و دوباره‌کاری را به صفر می‌رساند.',
+        bullets: ['مشارکت مستقیم در معادن سنگ و واحدهای معتبر فرآوری', '۶ سال گارانتی رسمی و ۱۲ سال پشتیبانی در سیستم‌های روشنایی', 'انطباق کامل طراحی‌ها با ضوابط سازمان آتش‌نشانی و استانداردهای ملی']
+      },
+      {
+        id: 'sustainability',
+        en: 'SUSTAINABILITY',
+        fa: 'پایداری، بهره‌وری انرژی و همکاری بلندمدت',
+        tagline: 'نگاهی فراتر از یک معامله؛ تضمین عمر مفید تجهیزات و ارزش اقتصادی پروژه',
+        desc: 'هدف IBH تنها تأمین نیاز امروز پروژه نیست؛ با بهینه‌سازی مصرف انرژی، ارائه خدمات نگهداری و مهندسی بهره‌برداری در برج‌ها و هتل‌های بزرگ، و شفافیت کامل مالی، روابطی پایدار و برد-برد خلق می‌کنیم.',
+        bullets: ['نگهداری فنی مهندسی مجتمع‌های لوکس و هتل‌های شاخص', 'مدیریت بهینه هزینه‌ها و جلوگیری از هزینه‌های پیش‌بینی‌نشده', 'شفافیت کامل قراردادها و اعلام جزئیات مالی پیش از اجرا']
+      }
+    ];
+
+    const UMBRELLA_DOMAINS = [
+      { en: 'MINING & STONE', title: 'تأمین تخصصی سنگ', desc: 'سهامداری مستقیم در معادن و فرآوری اسلب‌های لوکس متناسب با بودجه پروژه', targetService: 'stone' },
+      { en: 'ELECTRICAL & UPS', title: 'تأسیسات الکتریکال', desc: 'تابلوهای برق اصلی و فرعی، برق اضطراری و UPS تا مقیاس ۱۴۰,۰۰۰ مترمربع', targetService: 'electrical' },
+      { en: 'SMART BMS', title: 'هوشمندسازی ساختمان', desc: 'اتوماسیون یکپارچه روشنایی، تهویه، پرده برقی و کنترل از راه دور با اپلیکیشن', targetService: 'smart' },
+      { en: 'CUSTOM LIGHTING', title: 'طراحی و تولید روشنایی', desc: 'تولید سفارشی چراغ‌های خطی و نما با قطعات OSRAM و PHILIPS و ۶ سال گارانتی', targetService: 'lighting' },
+      { en: 'FIRE APPROVAL', title: 'اعلام و اطفای حریق', desc: 'مشاوره ایمنی، کنترل دود، فشار مثبت راهپله و پیگیری اخذ تأییدیه آتش‌نشانی', targetService: 'fire' },
+      { en: 'SECURITY & CCTV', title: 'حفاظتی و نظارت تصویری', desc: 'طراحی و اجرای دوربین مداربسته و کنترل تردد با شرکت اوج نگاه ایمن گستر', targetService: 'security_cable' },
+      { en: 'POWER CABLES', title: 'تأمین کارخانه‌ای سیم و کابل', desc: 'تأمین عمده و سفارشی انواع کابل مسی و آلومینیومی استاندارد مطابق نقشه', targetService: 'security_cable' },
+      { en: 'FACILITY CARE', title: 'نگهداری و خدمات فنی', desc: 'تضمین بهره‌برداری پایدار و افزایش عمر مفید تجهیزات در برج‌ها و هتل‌ها', targetService: 'smart' }
+    ];
+
+    let activeDnaId = 'people';
+
+    function renderDnaSection() {
+      const btnContainer = document.getElementById('dna-buttons');
+      const panel = document.getElementById('dna-detail-panel');
+      if (!btnContainer || !panel) return;
+
+      btnContainer.innerHTML = DNA_PILLARS.map(p => {
+        const isActive = p.id === activeDnaId;
+        return `
+          <button type="button" onclick="selectDna('${p.id}')" class="dna-pillar rounded-2xl p-3.5 text-center border border-silver-300/15 bg-navy-900/80 ${isActive ? 'active' : 'hover:border-silver-300/35'}">
+            <div class="en-text text-[10px] sm:text-[11px] font-bold ${isActive ? 'text-gold-300' : 'text-silver-300'}">${p.en}</div>
+            <div class="text-[11px] font-semibold ${isActive ? 'text-silver-50' : 'text-silver-400'} mt-1 line-clamp-1">${p.fa.split(' و ')[0]}</div>
+          </button>
+        `;
+      }).join('');
+
+      const active = DNA_PILLARS.find(p => p.id === activeDnaId) || DNA_PILLARS[0];
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-silver-300/10 pb-3">
+          <div>
+            <span class="en-text text-[10px] text-gold-300 font-semibold">${active.en}</span>
+            <h4 class="text-base sm:text-lg font-extrabold text-silver-50 mt-0.5">${active.fa}</h4>
+          </div>
+          <span class="text-[11px] text-silver-400 bg-navy-900 px-3 py-1 rounded-lg border border-silver-300/10">${active.tagline}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-silver-200/85 font-light leading-relaxed">${active.desc}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          ${active.bullets.map(b => `
+            <div class="bg-navy-900/90 border border-silver-300/10 rounded-xl p-3 text-xs text-silver-100 flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-400 mt-1.5 shrink-0"></span>
+              <span>${b}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function selectDna(id) {
+      activeDnaId = id;
+      renderDnaSection();
+    }
+
+    function renderUmbrellaSection() {
+      const grid = document.getElementById('umbrella-grid');
+      if (!grid) return;
+      grid.innerHTML = UMBRELLA_DOMAINS.map((item, idx) => `
+        <button type="button" onclick="openServiceFromIntro('${item.targetService}')" class="glass-card rounded-2xl p-5 text-right flex flex-col justify-between gap-3 group">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="en-text text-[9px] text-gold-300 font-semibold">${item.en}</span>
+              <span class="en-num text-[11px] text-silver-500 group-hover:text-gold-300 transition-colors">0${idx + 1}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-silver-50 group-hover:text-gold-300 transition-colors">${item.title}</h3>
+            <p class="text-xs text-silver-400 font-light leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="text-[11px] text-silver-300 group-hover:text-silver-50 flex items-center gap-1 pt-2 border-t border-silver-300/10">
+            <span>مشاهده در اکوسیستم</span>
+            <span>←</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openServiceFromIntro(serviceId) {
+      activeServiceId = serviceId;
+      renderServices();
+      switchTab('services');
+    }
+
+    function setCompareMode(mode) {
+      const trad = document.getElementById('compare-traditional');
+      const grid = document.getElementById('compare-grid');
+      const btnBoth = document.getElementById('cmp-btn-both');
+      const btnIbh = document.getElementById('cmp-btn-ibh');
+
+      if (mode === 'ibh') {
+        trad.classList.add('hidden');
+        grid.classList.remove('lg:grid-cols-2');
+        grid.classList.add('lg:grid-cols-1');
+        btnIbh.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-800 text-silver-50 border border-gold-400/50 transition-all';
+        btnBoth.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-silver-400 hover:text-silver-100 transition-all';
+      } else {
+        trad.classList.remove('hidden');
+        grid.classList.remove('lg:grid-cols-1');
+        grid.classList.add('lg:grid-cols-2');
+        btnBoth.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-800 text-silver-50 border border-gold-400/50 transition-all';
+        btnIbh.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-silver-400 hover:text-silver-100 transition-all';
+      }
+    }
+
+    function toggleAdvantage(el) {
+      const wasOpen = el.classList.contains('open');
+      document.querySelectorAll('#advantages-accordion .advantage-item').forEach(item => item.classList.remove('open'));
+      if (!wasOpen) el.classList.add('open');
+    }
+
+    function animateCounters() {
+      document.querySelectorAll('.counter').forEach(counter => {
+        const target = Number(counter.dataset.target || 0);
+        const prefix = counter.dataset.prefix || '';
+        const duration = 1200;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.floor(eased * target);
+          counter.textContent = `${prefix}${current.toLocaleString('en-US')}`;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. SERVICES, PORTFOLIO & DEAL DATA (PRESERVED WITH GALLERY IMAGES)
+    // -----------------------------------------------------------------------
+    const SERVICES_DATA = [
+      {
+        id: 'stone',
+        title: 'تأمین تخصصی سنگ‌های ساختمانی',
+        en: 'IBH MARBLE',
+        badge: 'سهامداری مستقیم در معادن',
+        desc: 'مشارکت و سهامداری مستقیم در معادن سنگ و ارتباط بی‌واسطه با واحدهای معتبر فرآوری؛ تأمین اسلب‌های لوکس و سنگ‌های خاص متناسب با معماری، مشخصات فنی و بودجه هر پروژه.',
+        images: [
+          'images/Gemini_Generated_Image_3qzome3qzome3qzo(1).jpg',
+          'images/Gemini_Generated_Image_3qzome3qzome3qzo.jpg',
+          'images/Gemini_Generated_Image_d0q7xnd0q7xnd0q7(1).jpg',
+          'images/Gemini_Generated_Image_d0q7xnd0q7xnd0q7.jpg'
+        ],
+        highlights: [
+          'مشارکت و سهامداری مستقیم در معادن سنگ',
+          'ارتباط بی‌واسطه با واحدهای معتبر فرآوری',
+          'تنوع اسلب‌های لوکس و سنگ‌های نما و داخلی',
+          'انتخاب دقیق متناسب با بودجه و قیمت رقابتی'
+        ]
+      },
+      {
+        id: 'electrical',
+        title: 'تأسیسات الکتریکال و مکانیکال',
+        en: 'ELECTRICAL & MECHANICAL',
+        badge: '+۳۰۰ پروژه اجرایی',
+        desc: 'طراحی، تأمین و اجرای تأسیسات الکتریکال و مکانیکال از ساختمان‌های چند هزار مترمربعی تا مجتمع‌های ۱۴۰ هزار مترمربعی؛ شامل تابلوهای برق اصلی و فرعی، برق اضطراری و UPS (مجری سوابق منتخب: مهندس قرائی).',
+        highlights: [
+          'تجربه بیش از ۳۰۰ پروژه تا ۱۴۰,۰۰۰ مترمربع',
+          'طراحی، تأمین و اجرای تابلوهای برق اصلی و فرعی',
+          'سیستم‌های برق اضطراری و UPS استاندارد',
+          'هماهنگی کامل طراحی، تأمین و اجرا'
+        ]
+      },
+      {
+        id: 'smart',
+        title: 'هوشمندسازی ساختمان (BMS)',
+        en: 'SMART BUILDINGS',
+        badge: 'پروژه‌های لوکس تهران و کیش',
+        desc: 'اجرای سیستم‌های هوشمند کنترل یکپارچه روشنایی، تهویه مطبوع، پرده برقی، قفل هوشمند، اینترکام و کنترل از راه دور با اپلیکیشن (تجهیزات ABB) به همراه خدمات نگهداری فنی مجتمع‌های لوکس.',
+        highlights: [
+          'کنترل یکپارچه روشنایی، تهویه و پرده برقی',
+          'قفل هوشمند، اینترکام و اپلیکیشن اختصاصی',
+          'بهره‌گیری از تجهیزات معتبر از جمله ABB',
+          'نگهداری و خدمات فنی مهندسی برج‌ها و هتل‌ها'
+        ]
+      },
+      {
+        id: 'lighting',
+        title: 'طراحی، تولید و تأمین نور و روشنایی',
+        en: 'ARCHITECTURAL LIGHTING',
+        badge: 'تولید سفارشی + گارانتی',
+        desc: 'طراحی و تولید سفارشی انواع چراغ‌های خطی Linear، Outdoor Flex T7/T8، سری K_Lens، چراغ‌های نما و لنداسکیپ با قطعات برندهای OSRAM، PHILIPS، SAMSUNG، MEAN WELL و TRIDONIC همراه با ۶ سال گارانتی و ۱۲ سال پشتیبانی.',
+        highlights: [
+          'چراغ‌های خطی Linear، Outdoor Flex T7/T8 و K_Lens',
+          'تولید سفارشی متناسب با ابعاد و دمای رنگ پروژه',
+          'قطعات OSRAM, PHILIPS, SAMSUNG, MEAN WELL, TRIDONIC',
+          '۶ سال گارانتی رسمی و ۱۲ سال خدمات و پشتیبانی'
+        ]
+      },
+      {
+        id: 'fire',
+        title: 'سیستم‌های اعلام و اطفای حریق',
+        en: 'FIRE SAFETY & APPROVAL',
+        badge: 'اخذ تأییدیه آتش‌نشانی',
+        desc: 'مشاوره جامع ایمنی، طراحی و تأمین سیستم‌های اعلام حریق متعارف و آدرس‌پذیر، اطفای آبی و گازی، اسپرینکلر، کنترل و تخلیه دود، فشار مثبت راهپله و پیگیری کامل اخذ تأییدیه سازمان آتش‌نشانی.',
+        highlights: [
+          'اعلام حریق متعارف و آدرس‌پذیر و پمپ آتش‌نشانی',
+          'سیستم‌های اطفای آبی و گازی و اسپرینکلر',
+          'کنترل و تخلیه دود و فشار مثبت راهپله‌ها',
+          'مشاوره و پیگیری اخذ تأییدیه سازمان آتش‌نشانی'
+        ]
+      },
+      {
+        id: 'security_cable',
+        title: 'حفاظتی، نظارت تصویری و سیم و کابل',
+        en: 'SECURITY & CABLES',
+        badge: 'تأمین کارخانه‌ای و نظارت ۲۴ ساعته',
+        desc: 'همکاری با شرکت فنی مهندسی اوج نگاه ایمن گستر در اجرای دوربین مداربسته و کنترل تردد؛ و تأمین مستقیم کارخانه‌ای انواع سیم و کابل مسی و آلومینیومی استاندارد (NYAF, NYA, NYM, NYY, NYMHY, NAYY).',
+        highlights: [
+          'دوربین مداربسته و کنترل تردد (اوج نگاه ایمن گستر)',
+          'تأمین مستقیم کارخانه‌ای سیم و کابل مسی و آلومینیومی',
+          'استانداردهای NYAF, NYA, NYM, NYY, NYMHY, NAYY',
+          'سفارش‌های عمده و اختصاصی مطابق نقشه‌های مهندسی'
+        ]
+      }
+    ];
+
+    const PORTFOLIO_DATA = [
+      { name: 'ابر بیمارستان آتیه ۲', location: 'تهران', area: '۲۰۰,۰۰۰ مترمربع', scope: 'مشاوره جامع ایمنی و آتش‌نشانی و اخذ تأییدیه', category: 'ایمنی و آتش‌نشانی' },
+      { name: 'مرکز تجاری اپال', location: 'تهران، سعادت‌آباد', area: '۱۴۰,۰۰۰ مترمربع', scope: 'تأسیسات الکتریکال و موتورخانه بام', category: 'الکتریکال', images: ['images/7.png'] },
+      { name: 'بیمارستان نگین نیکان', location: 'تهران، جنت‌آباد', area: '۵۰,۰۰۰ مترمربع', scope: 'تأسیسات الکتریکال', category: 'الکتریکال' },
+      { name: 'اورژانس بیمارستان مسیح دانشوری', location: 'تهران، دارآباد', area: '۵۰,۰۰۰ مترمربع', scope: 'تأسیسات الکتریکال', category: 'الکتریکال' },
+      { name: 'مجتمع اداری تجاری ترکمنستان', location: 'تهران، سهروردی', area: '۳۵,۰۰۰ مترمربع', scope: 'الکتریکال، مکانیکال و هوشمندسازی', category: 'الکتریکال', images: ['images/9.png'] },
+      { name: 'برج مسکونی گلدن پالاس ولنجک', location: 'تهران، ولنجک', area: '۲۲,۰۰۰ مترمربع', scope: 'تأسیسات الکتریکال', category: 'الکتریکال', images: ['images/6.png'] },
+      { name: 'پروژه مسکونی آرشا', location: 'جزیره کیش', area: '۲۲,۰۰۰ مترمربع', scope: 'تأسیسات الکتریکال', category: 'الکتریکال' },
+      { name: 'پروژه مسکونی آتین ۲۰', location: 'تهران، سعادت‌آباد', area: '۱۸,۰۰۰ مترمربع', scope: 'تأسیسات الکتریکال', category: 'الکتریکال', images: ['images/8.png'] },
+      { name: 'برج باغ نیاوران', location: 'تهران، نیاوران', area: '۱۳,۰۰۰ مترمربع', scope: 'تأسیسات الکتریکال', category: 'الکتریکال' },
+      { name: 'چناران پارک فرشته', location: 'تهران، فرشته', area: '۹۰ واحد لوکس', scope: 'نگهداری و خدمات فنی مهندسی', category: 'هوشمندسازی و نگهداری', images: ['images/14.png'] },
+      { name: 'برج پارس جردن', location: 'تهران، جردن', area: 'برج شاخص', scope: 'مشاوره ایمنی و آتش‌نشانی', category: 'ایمنی و آتش‌نشانی', images: ['images/18.png'] },
+      { name: 'برج باغ آلتون کورت', location: 'تهران', area: 'مجتمع لوکس', scope: 'نگهداری و خدمات فنی مهندسی', category: 'هوشمندسازی و نگهداری', images: ['images/17.png'] },
+      { name: 'هتل پارسیان خزر و هتل مریم کیش', location: 'شمال و کیش', area: 'هتلداری', scope: 'نگهداری و خدمات فنی مهندسی', category: 'هوشمندسازی و نگهداری', images: ['images/15.png'] },
+      { name: 'پاک‌اندیشان و نوتاش الهیه / Moon Arch زعفرانیه', location: 'الهیه و زعفرانیه', area: 'لوکس', scope: 'هوشمندسازی یکپارچه', category: 'هوشمندسازی و نگهداری', images: ['images/16.png', 'images/19.png'] },
+      { name: 'دانشگاه صنعتی شریف، بیمارستان سینا و سیوان سنتر', location: 'تهران', area: 'آموزشی/درمانی/تجاری', scope: 'سیستم‌های حفاظتی و نظارت تصویری', category: 'حفاظتی و نظارت' }
+    ];
+
+    const PORTFOLIO_CATEGORIES = ['همه', 'الکتریکال', 'ایمنی و آتش‌نشانی', 'هوشمندسازی و نگهداری', 'حفاظتی و نظارت'];
+    const PROJECT_TYPES = ['مسکونی لوکس', 'اداری/تجاری', 'درمانی/هتلداری', 'صنعتی/ویلایی'];
+
+    let activeServiceId = 'stone';
+    let activePortfolioFilter = 'همه';
+
+    const refCode = `IBH-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const dealState = {
+      developer: '',
+      project: '',
+      location: '',
+      type: 'مسکونی لوکس',
+      area: 15000,
+      services: ['تأمین تخصصی سنگ‌های ساختمانی', 'تأسیسات الکتریکال و مکانیکال'],
+      vipClub: false
+    };
+
+    function toPersianNumber(num) {
+      const d = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      return Number(num).toLocaleString('en-US').replace(/\d/g, x => d[x]);
+    }
+
+    function getPersianDate() {
+      try {
+        return new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
+      } catch {
+        return '۱۴۰۵';
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(`view-${tabId}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderServices() {
+      const pillsEl = document.getElementById('service-pills');
+      const spotEl = document.getElementById('service-spotlight');
+      const gridEl = document.getElementById('services-grid');
+
+      pillsEl.innerHTML = SERVICES_DATA.map(s => {
+        const isActive = s.id === activeServiceId;
+        return `
+          <button onclick="selectService('${s.id}')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
+            isActive
+              ? 'bg-navy-800 border-gold-400/70 text-silver-50 shadow-lg'
+              : 'bg-navy-900/80 border-silver-300/15 text-silver-400 hover:border-silver-300/35 hover:text-silver-100'
+          }">
+            ${s.title}
+          </button>
+        `;
+      }).join('');
+
+      const active = SERVICES_DATA.find(s => s.id === activeServiceId) || SERVICES_DATA[0];
+      const alreadyInDeal = dealState.services.includes(active.title);
+
+      spotEl.innerHTML = `
+        <div class="gold-hairline absolute top-0 inset-x-0"></div>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-4 flex-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="en-text text-[11px] text-gold-300 font-semibold">${active.en}</span>
+              <span class="px-3 py-1 rounded-full bg-navy-900 border border-silver-300/15 text-[11px] font-semibold text-silver-200">${active.badge}</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-silver-50">${active.title}</h3>
+            <p class="text-sm sm:text-base text-silver-200/85 leading-relaxed font-light max-w-3xl">${active.desc}</p>
+            ${active.images && active.images.length ? `
+              <div class="grid grid-cols-2 gap-3 max-w-xl">
+                ${active.images.map((src, index) => `
+                  <button type="button" onclick="openImageLightbox('${src}', 'نمونه سنگ‌های ساختمانی ${index + 1}')" aria-label="بزرگ‌نمایی نمونه سنگ‌های ساختمانی ${index + 1}" class="aspect-[3/4] overflow-hidden rounded-xl border border-silver-300/10 bg-black/40 focus:outline-none focus:ring-2 focus:ring-gold-400">
+                    <img src="${src}" alt="نمونه سنگ‌های ساختمانی" loading="lazy" decoding="async" class="w-full h-full object-contain">
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+            <div class="pt-1">
+              <button onclick="addServiceToDeal('${active.title}')" class="btn-executive px-5 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                <span>${alreadyInDeal ? 'انتخاب‌شده در پیش‌توافق — مشاهده برگه' : 'افزودن به پیش‌توافق'}</span>
+              </button>
+            </div>
+          </div>
+          <div class="lg:w-80 shrink-0 bg-navy-950/85 rounded-2xl p-5 border border-silver-300/15 space-y-3">
+            <div class="text-xs font-bold text-gold-300">توانمندی‌ها و استانداردها:</div>
+            <ul class="space-y-2.5">
+              ${active.highlights.map(h => `
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-silver-100">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-400 mt-1.5 shrink-0"></span>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      gridEl.innerHTML = SERVICES_DATA.map(s => {
+        const isActive = s.id === activeServiceId;
+        return `
+          <button onclick="selectService('${s.id}')" class="glass-card rounded-2xl p-5 text-right space-y-2.5 ${isActive ? 'border-gold-400/55 bg-navy-800/80' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="en-text text-[9px] text-gold-300 font-semibold">${s.en}</span>
+              <span class="text-[11px] text-silver-400">${s.badge}</span>
+            </div>
+            <h4 class="text-base font-bold text-silver-50">${s.title}</h4>
+            <p class="text-xs text-silver-400 line-clamp-2 font-light leading-relaxed">${s.desc}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectService(id) {
+      activeServiceId = id;
+      renderServices();
+    }
+
+    function addServiceToDeal(serviceTitle) {
+      if (!dealState.services.includes(serviceTitle)) {
+        dealState.services.push(serviceTitle);
+        showToast(`«${serviceTitle}» به پیش‌توافق اضافه شد`);
+      }
+      renderServices();
+      renderDealConfigurator();
+      switchTab('deal');
+    }
+
+    function renderPortfolio() {
+      const filtersEl = document.getElementById('portfolio-filters');
+      const gridEl = document.getElementById('portfolio-grid');
+      const listEl = document.getElementById('portfolio-list');
+      const gallerySection = document.getElementById('portfolio-grid');
+      const listSection = document.getElementById('portfolio-list-section');
+      const countEl = document.getElementById('portfolio-count');
+      const listCountEl = document.getElementById('portfolio-list-count');
+
+      filtersEl.innerHTML = PORTFOLIO_CATEGORIES.map(cat => {
+        const isActive = cat === activePortfolioFilter;
+        return `
+          <button onclick="filterPortfolio('${cat}')" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
+            isActive
+              ? 'bg-navy-800 border-gold-400/70 text-silver-50 shadow-md'
+              : 'bg-navy-900/80 border-silver-300/15 text-silver-400 hover:text-silver-100'
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      const filtered = activePortfolioFilter === 'همه'
+        ? PORTFOLIO_DATA
+        : PORTFOLIO_DATA.filter(p => p.category === activePortfolioFilter);
+      const withImages = filtered.filter(p => p.images && p.images.length);
+      const withoutImages = filtered.filter(p => !p.images || !p.images.length);
+
+      countEl.textContent = `${toPersianNumber(filtered.length)} پروژه شاخص`;
+      listCountEl.textContent = `${toPersianNumber(withoutImages.length)} پروژه`;
+      gallerySection.classList.toggle('hidden', withImages.length === 0);
+      listSection.classList.toggle('hidden', withoutImages.length === 0);
+
+      gridEl.innerHTML = withImages.map(p => `
+        <article class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="grid ${p.images.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+            ${p.images.map((src, index) => `
+              <button type="button" onclick="openImageLightbox('${src}', 'تصویر پروژه ${p.name}')" aria-label="بزرگ‌نمایی تصویر پروژه ${p.name}" class="w-full aspect-[2/3] overflow-hidden rounded-xl border border-silver-300/10 bg-black/40 focus:outline-none focus:ring-2 focus:ring-gold-400">
+                <img src="${src}" alt="تصویر پروژه ${p.name}${p.images.length > 1 ? `، تصویر ${index + 1}` : ''}" loading="lazy" decoding="async" class="w-full h-full object-contain">
+              </button>
+            `).join('')}
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-navy-950/90 border border-silver-300/15 text-[11px] text-silver-200">${p.category}</span>
+              <span class="text-xs font-bold text-gold-300">${p.area}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-silver-50 leading-snug">${p.name}</h3>
+            <div class="flex items-start gap-1.5 text-xs text-silver-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-silver-300 mt-1.5 shrink-0"></span>
+              <span>${p.location}</span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-silver-300/10 text-xs text-silver-200 font-medium">
+            <span class="text-silver-400 font-light">حوزه فعالیت: </span>${p.scope}
+          </div>
+        </article>
+      `).join('');
+
+      listEl.innerHTML = withoutImages.map(p => `
+        <article class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-navy-950/90 border border-silver-300/15 text-[11px] text-silver-200">${p.category}</span>
+              <span class="text-xs font-bold text-gold-300">${p.area}</span>
+            </div>
+            <h4 class="text-sm sm:text-base font-bold text-silver-50">${p.name}</h4>
+            <p class="text-xs text-silver-400">${p.location}</p>
+          </div>
+          <p class="text-xs text-silver-300 sm:max-w-xs sm:text-left leading-relaxed">${p.scope}</p>
+        </article>
+      `).join('');
+    }
+
+    function filterPortfolio(cat) {
+      activePortfolioFilter = cat;
+      renderPortfolio();
+    }
+
+    let lightboxZoom = 1;
+
+    function openImageLightbox(src, caption) {
+      const dialog = document.getElementById('image-lightbox');
+      const image = document.getElementById('image-lightbox-img');
+      document.getElementById('image-lightbox-caption').textContent = caption;
+      image.onload = () => resetLightboxZoom();
+      image.src = src;
+      image.alt = caption;
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function changeLightboxZoom(direction) {
+      const image = document.getElementById('image-lightbox-img');
+      if (!image.naturalWidth || !image.naturalHeight) return;
+      const levels = [1, 1.5, 2, 2.5, 3];
+      const currentIndex = levels.indexOf(lightboxZoom);
+      const nextIndex = Math.max(0, Math.min(levels.length - 1, currentIndex + direction));
+      lightboxZoom = levels[nextIndex];
+
+      const fitScale = Math.min(
+        window.innerWidth * 0.9 / image.naturalWidth,
+        window.innerHeight * 0.8 / image.naturalHeight,
+        1
+      );
+      image.style.maxWidth = 'none';
+      image.style.maxHeight = 'none';
+      image.style.width = `${image.naturalWidth * fitScale * lightboxZoom}px`;
+      image.style.height = 'auto';
+    }
+
+    function resetLightboxZoom() {
+      lightboxZoom = 1;
+      const image = document.getElementById('image-lightbox-img');
+      image.style.width = 'auto';
+      image.style.height = 'auto';
+      image.style.maxWidth = '90vw';
+      image.style.maxHeight = '80vh';
+    }
+
+    function closeImageLightbox() {
+      document.getElementById('image-lightbox').close();
+    }
+
+    function initVipCardTilt() {
+      const card = document.getElementById('vip-card');
+      const sheen = document.getElementById('vip-specular');
+      if (!card) return;
+
+      const handleMove = (clientX, clientY) => {
+        const rect = card.getBoundingClientRect();
+        const x = (clientX - rect.left) / rect.width;
+        const y = (clientY - rect.top) / rect.height;
+        const rotateX = (0.5 - y) * 15;
+        const rotateY = (x - 0.5) * 15;
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        sheen.style.opacity = '0.85';
+      };
+
+      const reset = () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        sheen.style.opacity = '0.4';
+      };
+
+      card.addEventListener('mousemove', e => handleMove(e.clientX, e.clientY));
+      card.addEventListener('mouseleave', reset);
+      card.addEventListener('touchmove', e => {
+        if (e.touches[0]) handleMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      card.addEventListener('touchend', reset);
+    }
+
+    function requestVipInvitation() {
+      dealState.vipClub = true;
+      renderDealConfigurator();
+      switchTab('deal');
+      showToast('درخواست عضویت باشگاه سازندگان IBH Club فعال شد');
+    }
+
+    function renderDealConfigurator() {
+      document.getElementById('project-type-pills').innerHTML = PROJECT_TYPES.map(t => {
+        const isActive = dealState.type === t;
+        return `
+          <button type="button" onclick="setProjectType('${t}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+            isActive
+              ? 'bg-navy-800 border-gold-400/70 text-silver-50 shadow-md'
+              : 'bg-navy-950/85 border-silver-300/15 text-silver-400 hover:text-silver-100'
+          }">
+            ${t}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('deal-service-chips').innerHTML = SERVICES_DATA.map(s => {
+        const isSelected = dealState.services.includes(s.title);
+        return `
+          <button type="button" onclick="toggleDealService('${s.title}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${
+            isSelected
+              ? 'bg-navy-800 border-gold-400/70 text-silver-50 shadow-md'
+              : 'bg-navy-950/85 border-silver-300/15 text-silver-400 hover:text-silver-100'
+          }">
+            <span class="${isSelected ? 'text-gold-300' : 'text-silver-500'}">${isSelected ? '✓' : '+'}</span>
+            <span>${s.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      const pill = document.getElementById('vip-toggle-pill');
+      const dot = document.getElementById('vip-toggle-dot');
+      if (dealState.vipClub) {
+        pill.classList.add('bg-gold-400/25', 'border-gold-400');
+        dot.classList.remove('bg-silver-400');
+        dot.classList.add('bg-gold-300', '-translate-x-5');
+      } else {
+        pill.classList.remove('bg-gold-400/25', 'border-gold-400');
+        dot.classList.remove('bg-gold-300', '-translate-x-5');
+        dot.classList.add('bg-silver-400');
+      }
+
+      const areaText = dealState.area >= 200000 ? '۲۰۰,۰۰۰+ مترمربع' : `${toPersianNumber(dealState.area)} مترمربع`;
+      document.getElementById('area-display').textContent = areaText;
+
+      document.getElementById('sum-developer').textContent = dealState.developer.trim() || 'سازنده محترم';
+      const projName = dealState.project.trim() || 'پروژه جدید';
+      const projLoc = dealState.location.trim();
+      document.getElementById('sum-project').textContent = projLoc ? `${projName} (${projLoc})` : projName;
+      document.getElementById('sum-meta').textContent = `${dealState.type} • ${areaText}`;
+
+      const sumVip = document.getElementById('sum-vip');
+      sumVip.textContent = dealState.vipClub ? 'بله (درخواست دعوت‌نامه)' : 'خیر';
+      sumVip.className = dealState.vipClub ? 'font-bold text-gold-300' : 'font-semibold text-silver-400';
+
+      const sumServicesEl = document.getElementById('sum-services');
+      sumServicesEl.innerHTML = dealState.services.length === 0
+        ? `<span class="text-xs text-silver-400">حداقل یک دپارتمان را انتخاب کنید</span>`
+        : dealState.services.map(s => `
+            <span class="px-2.5 py-1 rounded-lg bg-navy-800 border border-gold-400/35 text-[11px] text-silver-100 font-medium">${s}</span>
+          `).join('');
+    }
+
+    function setProjectType(type) {
+      dealState.type = type;
+      renderDealConfigurator();
+    }
+
+    function toggleDealService(serviceTitle) {
+      const idx = dealState.services.indexOf(serviceTitle);
+      if (idx > -1) dealState.services.splice(idx, 1);
+      else dealState.services.push(serviceTitle);
+      renderServices();
+      renderDealConfigurator();
+    }
+
+    function toggleVipClub() {
+      dealState.vipClub = !dealState.vipClub;
+      renderDealConfigurator();
+    }
+
+    function copyExecutiveBrief() {
+      const dev = dealState.developer.trim() || 'سازنده محترم';
+      const proj = dealState.project.trim() || 'پروژه جدید';
+      const loc = dealState.location.trim() ? ` (${dealState.location.trim()})` : '';
+      const areaText = dealState.area >= 200000 ? '۲۰۰,۰۰۰+ مترمربع' : `${toPersianNumber(dealState.area)} مترمربع`;
+      const servicesList = dealState.services.length > 0
+        ? dealState.services.map(s => `▫️ ${s}`).join('\n')
+        : '▫️ مشاوره جامع پروژه';
+
+      const briefText = `برگه خلاصه پیش‌توافق همکاری | IBH
+کد رهگیری: ${refCode} | تاریخ: ${getPersianDate()}
+━━━━━━━━━━━━━━━━━━━━
+کارفرما / سازنده: ${dev}
+پروژه: ${proj}${loc}
+کاربری و متراژ: ${dealState.type} | ${areaText}
+درخواست باشگاه IBH Club: ${dealState.vipClub ? 'بله' : 'خیر'}
+
+دپارتمان‌های مورد نیاز:
+${servicesList}
+
+IBH | IRANIAN BUILDING HUB
+فراتر از ارتباط؛ در مسیر خلق ارزش ماندگار`;
+
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = briefText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('متن پیش‌توافق کپی شد؛ آماده ارسال در واتساپ');
+      } catch {
+        showToast('امکان کپی خودکار نبود؛ از گزینه چاپ / PDF استفاده کنید');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    function initBlueprintBackground() {
+      const canvas = document.getElementById('ibh-blueprint-canvas');
+      const ctx = canvas.getContext('2d');
+      const spotlight = document.getElementById('cursor-spotlight');
+      const watermark = document.getElementById('bg-watermark-svg');
+
+      let width = 0, height = 0;
+      const pulses = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      for (let i = 0; i < 12; i++) {
+        const vertical = i % 2 === 0;
+        pulses.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: vertical ? 0 : (Math.random() > 0.5 ? 0.3 : -0.3),
+          vy: vertical ? (Math.random() > 0.5 ? 0.3 : -0.3) : 0,
+          len: 50 + Math.random() * 80,
+          isGold: i % 4 === 0,
+          alpha: 0.08 + Math.random() * 0.08
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.028)';
+        ctx.lineWidth = 1;
+        const step = 76;
+        for (let x = 0; x < width; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, height);
+          ctx.stroke();
+        }
+        for (let y = 0; y < height; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+          ctx.stroke();
+        }
+
+        pulses.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x > width + 110) p.x = -110;
+          if (p.x < -110) p.x = width + 110;
+          if (p.y > height + 110) p.y = -110;
+          if (p.y < -110) p.y = height + 110;
+
+          const x2 = p.vx !== 0 ? p.x - Math.sign(p.vx) * p.len : p.x;
+          const y2 = p.vy !== 0 ? p.y - Math.sign(p.vy) * p.len : p.y;
+
+          const grad = ctx.createLinearGradient(p.x, p.y, x2, y2);
+          grad.addColorStop(0, p.isGold ? '#D4AF37' : '#CBD5E1');
+          grad.addColorStop(1, 'transparent');
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', e => {
+        spotlight.style.setProperty('--mx', `${e.clientX}px`);
+        spotlight.style.setProperty('--my', `${e.clientY}px`);
+        if (watermark) {
+          const dx = (e.clientX / window.innerWidth - 0.5) * -16;
+          const dy = (e.clientY / window.innerHeight - 0.5) * -16;
+          watermark.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        }
+      });
+
+      resize();
+      draw();
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. INITIALIZATION
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('doc-ref').textContent = refCode;
+      document.getElementById('doc-date').textContent = getPersianDate();
+
+      renderDnaSection();
+      renderUmbrellaSection();
+      animateCounters();
+
+      renderServices();
+      renderPortfolio();
+      renderDealConfigurator();
+      initVipCardTilt();
+      initBlueprintBackground();
+
+      document.getElementById('image-lightbox').addEventListener('click', event => {
+        if (event.target === event.currentTarget) closeImageLightbox();
+      });
+
+      document.getElementById('input-developer').addEventListener('input', e => {
+        dealState.developer = e.target.value;
+        renderDealConfigurator();
+      });
+      document.getElementById('input-project').addEventListener('input', e => {
+        dealState.project = e.target.value;
+        renderDealConfigurator();
+      });
+      document.getElementById('input-location').addEventListener('input', e => {
+        dealState.location = e.target.value;
+        renderDealConfigurator();
+      });
+      document.getElementById('area-slider').addEventListener('input', e => {
+        dealState.area = Number(e.target.value);
+        renderDealConfigurator();
+      });
+    });
+  </script>
+</body>
+</html>
